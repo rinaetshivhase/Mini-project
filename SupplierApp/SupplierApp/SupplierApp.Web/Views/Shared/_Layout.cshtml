@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – SupplierApp</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Supplier" asp-action="Index">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" class="brand-icon">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                SupplierApp
+            </a>
+            <nav>
+                <a asp-controller="Supplier" asp-action="Index"  class="nav-link">All Suppliers</a>
+                <a asp-controller="Supplier" asp-action="Add"    class="nav-link">Add Supplier</a>
+                <a asp-controller="Supplier" asp-action="Search" class="nav-link">Search</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                <span>✔</span> @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">
+                <span>✖</span> @TempData["Error"]
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; @DateTime.Now.Year SupplierApp &mdash; POC build</p>
+        </div>
+    </footer>
+
+</body>
+</html>

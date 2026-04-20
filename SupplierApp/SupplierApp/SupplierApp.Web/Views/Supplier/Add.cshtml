@@ -1,0 +1,43 @@
+@model AddSupplierViewModel
+@{
+    ViewData["Title"] = "Add Supplier";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Add Supplier</h1>
+        <p class="page-subtitle">Register a new supplier in the database</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline">← Back to List</a>
+</div>
+
+<div class="card form-card">
+    <form asp-action="Add" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="Code" class="form-label"></label>
+            <input asp-for="Code" class="form-control" placeholder="e.g. 1001" />
+            <span asp-validation-for="Code" class="field-error"></span>
+            <small class="form-hint">Unique supplier code (max 10 characters)</small>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g. Acme Supplies (Pty) Ltd" />
+            <span asp-validation-for="Name" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="TelephoneNo" class="form-label"></label>
+            <input asp-for="TelephoneNo" class="form-control" placeholder="e.g. 0117001234" type="tel" />
+            <span asp-validation-for="TelephoneNo" class="field-error"></span>
+            <small class="form-hint">Digits only, no spaces required</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Supplier</button>
+            <a asp-action="Index" class="btn btn-ghost">Cancel</a>
+        </div>
+    </form>
+</div>

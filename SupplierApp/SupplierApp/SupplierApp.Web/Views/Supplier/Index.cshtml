@@ -1,0 +1,47 @@
+@model IEnumerable<SupplierViewModel>
+@{
+    ViewData["Title"] = "All Suppliers";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Supplier Directory</h1>
+        <p class="page-subtitle">@Model.Count() supplier(s) on record</p>
+    </div>
+    <a asp-action="Add" class="btn btn-primary">+ Add Supplier</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <p>No suppliers found. <a asp-action="Add">Add the first one.</a></p>
+    </div>
+}
+else
+{
+    <div class="card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Company Name</th>
+                    <th>Telephone No</th>
+                    <th>Added</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td><span class="badge">@s.Code</span></td>
+                        <td class="name-cell">@s.Name</td>
+                        <td>
+                            <a href="tel:@s.TelephoneNo" class="tel-link">@s.TelephoneNo</a>
+                        </td>
+                        <td class="muted">@s.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
